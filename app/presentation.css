@@ -1,0 +1,425 @@
+/*
+  Presentation layer for the Concept Lab house.
+
+  Loaded after globals.css. Platform CSS only:
+  cross-document view transitions, text-wrap, color-mix hovers,
+  a 12px type floor, and prefers-reduced-motion.
+*/
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: ease-out;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  z-index: 20;
+  transform: translateY(-120%);
+  background: #111;
+  color: #f5f0e8;
+  padding: 0.75rem 1rem;
+  font-family: var(--mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.tag,
+.top,
+.pocNav,
+.source,
+.concept span,
+.concept b,
+.phone span,
+.phone button,
+.wave button,
+.thyHero small,
+.bpHero small {
+  font-size: 0.75rem;
+}
+
+.lead {
+  text-wrap: pretty;
+  max-width: 65ch;
+}
+
+.hubHero h1,
+.thyHero h1,
+.bpHero h1,
+.thesis h2,
+.concept h2,
+.session h2,
+.demo h2 {
+  text-wrap: balance;
+}
+
+.thesis > p:last-child {
+  color: #d4cfc3;
+}
+
+.top nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.top nav a,
+.narrateBtn {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.narrateBtn {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  min-height: 44px;
+  padding: 0 0.15rem;
+  cursor: pointer;
+}
+
+.hub [data-narrate].isNarrating {
+  box-shadow: inset 0 0 0 2px #c6ff4a;
+}
+
+html.isNarrated .hub {
+  padding-bottom: 8.5rem;
+}
+
+html.isNarrated [data-narrate] {
+  scroll-margin-top: 1.25rem;
+  scroll-margin-bottom: 8.5rem;
+}
+
+.narrationDock {
+  position: fixed;
+  z-index: 16;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 1rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.85rem 1.25rem;
+  align-items: center;
+  background: #0c0d0a;
+  color: #f3efe4;
+  border: 1px solid #c6ff4a;
+  padding: 0.85rem 1rem;
+}
+
+.narrationDock p {
+  margin: 0;
+}
+
+.narrationMeta {
+  font-family: var(--mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.narrationDock [role="status"] {
+  font-size: 1rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.dockStop {
+  justify-self: end;
+}
+
+:focus-visible {
+  outline: 2px solid #c6ff4a;
+  outline-offset: 3px;
+}
+
+.hub {
+  color-scheme: dark;
+}
+
+.hub .hubHero {
+  padding: 3.5rem 6vw 2.25rem;
+}
+
+.hub .hubHero h1 {
+  font-size: clamp(3.75rem, 8.5vw, 7.5rem);
+  line-height: 0.86;
+  margin: 0.75rem 0 1rem;
+}
+
+.hub .jump {
+  margin: 1.5rem 0 0;
+  font-family: var(--mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hub .jump a {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.conceptIndex {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.conceptIndex > li {
+  display: flex;
+  min-width: 0;
+}
+
+.conceptIndex > li.wide {
+  grid-column: 1 / -1;
+}
+
+#rooms,
+#thesis,
+#demos {
+  scroll-margin-top: 1.25rem;
+}
+
+.hub .concept {
+  flex: 1;
+  min-height: 17rem;
+  padding: 2rem 6vw 1.75rem;
+  transition: background-color 160ms ease;
+}
+
+.hub .concept:hover {
+  padding-bottom: 1.75rem;
+}
+
+.hub .concept h2 {
+  font-size: clamp(2.75rem, 5.2vw, 4.75rem);
+  margin: 0.4rem 0 0.6rem;
+}
+
+.hub .concept p {
+  margin: 0;
+}
+
+.hub .concept b {
+  margin-top: 1.5rem;
+}
+
+.hub .concept.canon {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  column-gap: 4vw;
+  align-items: end;
+  min-height: 14rem;
+  background: #0c0d0a;
+  color: #f3efe4;
+}
+
+.hub .concept.canon p {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: end;
+  max-width: none;
+}
+
+.hub .concept.scan {
+  background: #2a2118;
+  color: #f6efe4;
+}
+
+.hub .concept.lab {
+  background: #141c2c;
+  color: #e9e6dd;
+}
+
+.hub .concept.thy:hover {
+  background-color: color-mix(in srgb, #cde6d4 86%, black);
+}
+
+.hub .concept.bp:hover {
+  background-color: color-mix(in srgb, #2949ff 86%, white);
+}
+
+.hub .concept.scan:hover {
+  background-color: color-mix(in srgb, #2a2118 82%, white);
+}
+
+.hub .concept.lab:hover {
+  background-color: color-mix(in srgb, #141c2c 82%, white);
+}
+
+.hub .concept.canon:hover {
+  background-color: color-mix(in srgb, #0c0d0a 88%, white);
+}
+
+.hub .concept:focus-visible {
+  outline-offset: -6px;
+  outline-color: currentColor;
+}
+
+.thesis {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 28rem;
+}
+
+.interactiveLab .hubHero {
+  padding: 2.25rem 6vw 0.75rem;
+}
+
+.interactiveLab .hubHero h1 {
+  font-size: clamp(3rem, 6vw, 4.75rem);
+  margin: 0.35rem 0 0.5rem;
+}
+
+.interactiveLab .pulse {
+  width: 80px;
+  height: 80px;
+}
+
+.interactiveLab .session,
+.interactiveLab .demo {
+  padding: 2rem 6vw 3rem;
+}
+
+.interactiveLab .phone {
+  min-height: 0;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.interactiveLab .phone p {
+  min-height: 2.6em;
+  margin: 0;
+}
+
+.interactiveLab .wave {
+  height: auto;
+  min-height: 22rem;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2rem 1.5rem 1.5rem;
+}
+
+.interactiveLab .waveBars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 11rem;
+}
+
+.interactiveLab .wave button,
+.interactiveLab .demoSteps {
+  position: static;
+}
+
+.interactiveLab .demoSteps {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  width: 100%;
+}
+
+.phone button,
+.wave button,
+.pill {
+  min-height: 44px;
+}
+
+.interactiveLab .demoSteps button {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.interactiveLab .demoSteps button::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: auto;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+}
+
+.interactiveLab .demoSteps button[aria-current="true"] {
+  background: transparent;
+}
+
+.interactiveLab .demoSteps button[aria-current="true"]::after {
+  background: #c6ff4a;
+  border-color: #c6ff4a;
+}
+
+@media (max-width: 800px) {
+  .conceptIndex {
+    grid-template-columns: 1fr;
+  }
+
+  .hub .concept.canon {
+    grid-template-columns: 1fr;
+  }
+
+  .hub .concept.canon p {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 0.5rem;
+  }
+
+  .top nav {
+    gap: 0.75rem;
+  }
+
+  .narrationDock {
+    grid-template-columns: 1fr auto;
+  }
+
+  .narrationDock [role="status"] {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hub .concept,
+  .concept {
+    transition: none;
+  }
+
+  .interactiveLab .pulse.isListening,
+  .interactiveLab .wave.isRecording i {
+    animation: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s;
+  }
+}

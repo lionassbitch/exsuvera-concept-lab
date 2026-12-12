@@ -42,7 +42,7 @@ export default async function LessonPage({ params }: Props) {
     phase.lessons.findIndex((l) => l.slug === lessonSlug) + 1;
 
   return (
-    <main className="academyPage">
+    <main id="main" className="academyPage">
       <nav className="pocNav">
         <Link href={`/academy/${phase.slug}`}>← {phase.title}</Link>
         <b>

@@ -25,7 +25,7 @@ export default async function PhasePage({ params }: Props) {
   if (!phase) notFound();
 
   return (
-    <main className="academyPage">
+    <main id="main" className="academyPage">
       <nav className="pocNav">
         <Link href="/academy">← LAB Academy</Link>
         <b>

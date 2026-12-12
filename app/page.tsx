@@ -1,8 +1,10 @@
 import Link from "next/link";
+import NarratedTour from "./NarratedTour";
 
 const rooms = [
   {
     href: "/bible",
+    narrate: "bible",
     className: "concept canon",
     wide: true,
     kicker: "00 / Canon",
@@ -12,6 +14,7 @@ const rooms = [
   },
   {
     href: "/thyself",
+    narrate: "thyself",
     className: "concept thy",
     kicker: "01 / Emotional fitness",
     title: "Thyself",
@@ -20,6 +23,7 @@ const rooms = [
   },
   {
     href: "/blueprint",
+    narrate: "blueprint",
     className: "concept bp",
     kicker: "02 / Founder clarity",
     title: "Blueprint Chat",
@@ -28,6 +32,7 @@ const rooms = [
   },
   {
     href: "/scan",
+    narrate: "scan",
     className: "concept scan",
     kicker: "03 / Live instrument",
     title: "Blind Spot Scan",
@@ -36,6 +41,7 @@ const rooms = [
   },
   {
     href: "/academy",
+    narrate: "academy",
     className: "concept lab",
     kicker: "04 / Education",
     title: "LAB Academy",
@@ -52,9 +58,10 @@ export default function Home() {
         <nav aria-label="On this page">
           <a href="#rooms">Rooms</a>
           <a href="#thesis">Thesis</a>
+          <NarratedTour />
         </nav>
       </header>
-      <section className="hubHero">
+      <section className="hubHero" data-narrate="hero">
         <p className="tag">Exsuvera presents · Lion Ass Bitch</p>
         <h1>
           Proof before
@@ -69,7 +76,7 @@ export default function Home() {
       <ul className="conceptIndex" id="rooms" aria-label="Rooms in the house">
         {rooms.map((room) => (
           <li key={room.href} className={room.wide ? "wide" : undefined}>
-            <Link href={room.href} className={room.className}>
+            <Link href={room.href} className={room.className} data-narrate={room.narrate}>
               <span>{room.kicker}</span>
               <h2>{room.title}</h2>
               <p>{room.body}</p>
@@ -78,7 +85,7 @@ export default function Home() {
           </li>
         ))}
       </ul>
-      <section className="thesis" id="thesis">
+      <section className="thesis" id="thesis" data-narrate="thesis">
         <p className="tag">Portfolio thesis</p>
         <h2>
           Thyself builds the person.

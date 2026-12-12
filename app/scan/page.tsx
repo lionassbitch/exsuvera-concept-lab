@@ -43,7 +43,7 @@ export default async function ScanPage() {
   const stats = await getStats();
 
   return (
-    <main className="scanPage">
+    <main id="main" className="scanPage">
       <nav className="pocNav">
         <Link href="/">← Concept Lab</Link>
         <b>BLIND SPOT / SCAN</b>

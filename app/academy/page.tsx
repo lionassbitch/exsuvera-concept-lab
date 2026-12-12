@@ -17,7 +17,7 @@ export default function AcademyPage() {
   const totalLessons = getTotalLessons();
 
   return (
-    <main className="academyPage">
+    <main id="main" className="academyPage">
       <nav className="pocNav">
         <Link href="/">← Concept Lab</Link>
         <b>LAB / ACADEMY</b>

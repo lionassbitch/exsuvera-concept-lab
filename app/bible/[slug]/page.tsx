@@ -32,7 +32,7 @@ export default async function BibleSectionPage({ params }: Props) {
   const isScreenplay = slug === "screenplay";
 
   return (
-    <main className="biblePage">
+    <main id="main" className="biblePage">
       <nav className="pocNav">
         <Link href="/bible">← Origins Bible</Link>
         <b>

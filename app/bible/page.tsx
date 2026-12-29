@@ -21,7 +21,7 @@ const trinity = [
 
 export default function BibleHub() {
   return (
-    <main className="biblePage">
+    <main id="main" className="biblePage">
       <nav className="pocNav">
         <Link href="/">← Concept Lab</Link>
         <b>EXSUVERA / ORIGINS BIBLE</b>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./serif.css";
+import "./presentation.css";
 
 const sans = Geist({ variable: "--sans", subsets: ["latin"] });
 const mono = Geist_Mono({ variable: "--mono", subsets: ["latin"] });
@@ -13,5 +14,14 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><body className={`${sans.variable} ${mono.variable}`}>{children}</body></html>;
+  return (
+    <html lang="en">
+      <body className={`${sans.variable} ${mono.variable}`}>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        {children}
+      </body>
+    </html>
+  );
 }
